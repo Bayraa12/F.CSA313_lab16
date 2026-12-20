@@ -39,3 +39,17 @@ mvn test-compile org.pitest:pitest-maven:mutationCoverage   # тайлан: targ
 - [Улаан тестийн үр дүн](results/mvn-test-red.txt)
 - [Засварын дараах ногоон тестийн үр дүн](results/mvn-verify-fixed.txt)
 - [PR #1](https://github.com/Bayraa12/F.CSA313_lab16/pull/1)
+
+## PR #2 — Mutation testing (PIT)
+
+PIT 1.16.1-ийн STRONGER mutator тохиргоогоор тестийн чанарыг хэмжсэн.
+
+| Хэмжилт | Generated | Killed | Survived | Mutation score |
+|---|---:|---:|---:|---:|
+| [Starter](results/pit-start.txt) | 31 | 23 | 8 | 74% |
+| [PR #2 өмнөх](results/pit-before.txt) | 32 | 32 | 0 | 100% |
+| [PR #2 дараах](results/pit-after.txt) | 32 | 32 | 0 | 100% |
+
+Starter-ийн шугамын хамралт 100% байсан ч 8 mutant амьд үлдэж байсан. Тэдгээрийн 5 нь заагийн нөхцөл өөрчлөх төрлийн mutant байсан. PR #1-д 5/6, 17/18, 64/65, 120/121 нас, бүлгийн 9/10 зааг болон амралтын өдрийн үнийг яг дүнгээр нь шалгах тестүүд нэмсэн.
+
+Засварын дараах эхний PIT ажиллуулалтаар бүх 32 mutant устсан. Амралтын өдрийн нэмэгдлийн шинэ тооцоонд үржүүлэх үйлдэл орсон учраас MathMutator 4-өөс 5 болж, нийт mutant-ийн тоо нэгээр нэмэгдсэн. Амьд үлдсэн mutant байхгүй тул PR #2-д нэмэлт тест шаардагдсангүй. Бүх 45 тестийг цэвэр build-ээр дахин ажиллуулж PIT хэмжилтийг давтахад мөн 32/32 буюу 100% гарсан.
